@@ -11,4 +11,4 @@
 
 ## [運行畫面](https://peterpanswift.github.io/iphone-bezels/)
 
-![Example](https://github.com/user-attachments/assets/725f69e5-df1e-4e21-b655-e9fdc36a44cc)
+<img height="720" alt="Example" src="https://github.com/user-attachments/assets/07a4d0a7-5ae3-4aa4-a253-ae7920b9815d" />

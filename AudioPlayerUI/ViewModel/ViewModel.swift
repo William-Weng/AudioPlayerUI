@@ -181,7 +181,7 @@ private extension PlayerViewModel {
     
     /// 處理播放完成後的行為 => 依照「連續播放」與「循環播放」組合，決定是否重播、播放下一首，或回到第一首
     func handlePlaybackFinished(index finishedIndex: Int) {
-
+        
         if isStop { return }
 
         Task {
@@ -191,11 +191,7 @@ private extension PlayerViewModel {
                 nextTrack()
                 togglePlay()
             case .loopAndAutoNextTrack:
-                if finishedIndex < (tracks.count - 1) {
-                    nextTrack()
-                } else {
-                    resetTrack()
-                }
+                (finishedIndex < (tracks.count - 1)) ? nextTrack() : resetTrack()
                 togglePlay()
             case .loop:
                 togglePlay()
