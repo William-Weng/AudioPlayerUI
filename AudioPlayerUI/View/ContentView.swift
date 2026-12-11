@@ -38,6 +38,9 @@ struct ContentView: View {
                     }
                 }
                 .listStyle(.plain)
+                .refreshable {
+                    loadInitialSettings()
+                }
             }
             .navigationTitle("Audio Player")
             .navigationBarTitleDisplayMode(.inline)
@@ -188,6 +191,9 @@ private extension ContentView {
         let tracks = try? WWFileService.allFileItems(at: .documentsDirectory, skipsHiddenFiles: true).compactMap(\.url)
         
         viewModel.prepare(tracks: tracks ?? [])
+        viewModel.volume(currentVolume)
+        
+        isShuffle = false;
         resetTitle()
     }
     
