@@ -10,10 +10,10 @@ import SwiftUI
 /// 播放器的播放狀態
 enum PlayerState: String, CaseIterable {
     
-    case none               // 尚未載入或初始狀態
-    case playing            // 播放中
-    case paused             // 已暫停
-    case finished           // 已播放完畢
+    case none                   // 尚未載入或初始狀態
+    case playing                // 播放中
+    case paused                 // 已暫停
+    case finished               // 已播放完畢
 }
 
 /// 播放功能鍵的狀態,依序循環切換:
@@ -48,8 +48,7 @@ extension FunctionState {
     /// 取得下一個狀態,不修改自己
     /// - Returns: 下一個狀態;到達最後一個時以取餘數方式回到第一個
     func next() -> Self {
-        let nextIndex = (rawValue + 1) % Self.allCases.count
-        return Self.allCases[nextIndex]
+        return Self.allCases[safe: rawValue + 1] ?? .none
     }
     
     /// 依目前狀態產生對應的按鈕外觀
