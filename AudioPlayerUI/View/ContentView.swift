@@ -16,14 +16,12 @@ import WWFileService
 /// 主畫面
 struct ContentView: View {
     
-    @State private var currentVolume: Float = 0.0                                                           // 目前播放器音量，範圍為 0.0 到 1.0 (此值變更時，會同步更新播放器的輸出音量)
+    @State private var currentVolume: Float = 0.1                                                           // 目前播放器音量，範圍為 0.0 到 1.0 (此值變更時，會同步更新播放器的輸出音量)
     @State private var isShuffle: Bool = false                                                              // 是否啟用隨機播放 (開啟時會直接打亂目前清單順序；關閉時則恢復檔名排序)
     @State private var viewModel = PlayerViewModel()                                                        // 播放器畫面狀態與播放控制邏輯
     @State private var systemVolume: Float = AVAudioSession.sharedInstance().outputVolume                   // 目前系統輸出音量 (範圍為 0.0 到 1.0)
     @State private var currentTitle: String = ""                                                            // 目前顯示的音軌標題
-    @State private var loopButtonSetting = ButtonSetting(iconName: "", title: "", color: .clear)            // 循環播放按鈕的顯示設定
-    @State private var autoNextTrackButtonSetting = ButtonSetting(iconName: "", title: "", color: .clear)   // 自動播放下一首按鈕的顯示設定
-    
+
     private let systemVolumeController = SystemVolumeController()                                           // 用來控制系統音量的控制器
     
     var body: some View {
@@ -65,14 +63,11 @@ struct ContentView: View {
                 }
             }.task {
                 loadInitialSettings()
-                functionButtonSetting(state: viewModel.functionState)
             }.onChange(of: viewModel.currentTrackIndex) { _, newValue in
                 let hint = viewModel.trackHint(with: newValue)
                 currentTitle = hint ?? ""
             }.onChange(of: isShuffle) { _, newValue in
                 sortTracks(isShuffle: newValue)
-            }.onChange(of: viewModel.functionState) { _, newValue in
-                functionButtonSetting(state: newValue)
             }
         }
     }
@@ -145,8 +140,7 @@ private extension ContentView {
     /// 右上角工具列按鈕群：循環播放與連續播放
     @ViewBuilder
     var trailingToolbarItemView: some View {
-        loopItemButton
-        autoNextTrackButton
+        functionItemButton
     }
     
     /// 播放控制按鈕群：上一首、播放/暫停、下一首
@@ -172,41 +166,16 @@ private extension ContentView {
     /// 循環播放按鈕
     ///
     /// 點擊後會依照目前的功能狀態切換循環播放相關設定，並同步更新按鈕圖示、顏色與輔助功能顯示內容
-    var loopItemButton: some View {
-                
-        Button {
-            switch viewModel.functionState {
-            case .loop: viewModel.functionState = .none
-            case .loopAndAutoNextTrack: viewModel.functionState = .autoNextTrack
-            case .none: viewModel.functionState = .loop
-            case .autoNextTrack: viewModel.functionState = .loopAndAutoNextTrack
-            }
-        } label: {
-            Image(systemName: loopButtonSetting.iconName)
-                .foregroundStyle(loopButtonSetting.color)
-        }
-        .accessibilityLabel("循環播放")
-        .accessibilityValue(loopButtonSetting.title)
-    }
-    
-    /// 連續播放按鈕
-    ///
-    /// 點擊後會依照目前的功能狀態切換自動播放下一首相關設定，並同步更新按鈕圖示、顏色與輔助功能顯示內容
-    var autoNextTrackButton: some View {
+    var functionItemButton: some View {
         
         Button {
-            switch viewModel.functionState {
-            case .autoNextTrack: viewModel.functionState = .none
-            case .loopAndAutoNextTrack: viewModel.functionState = .loop
-            case .none: viewModel.functionState = .autoNextTrack
-            case .loop: viewModel.functionState = .loopAndAutoNextTrack
-            }
+            viewModel.functionState.toggleNext()
         } label: {
-            Image(systemName: autoNextTrackButtonSetting.iconName)
-                .foregroundStyle(autoNextTrackButtonSetting.color)
+            Image(systemName: viewModel.functionState.setting.iconName)
+                .foregroundStyle(viewModel.functionState.setting.color)
         }
-        .accessibilityLabel("連續播放")
-        .accessibilityValue(autoNextTrackButtonSetting.title)
+        .accessibilityLabel(viewModel.functionState.setting.title)
+        .accessibilityValue(viewModel.functionState.setting.title)
     }
 }
 
@@ -219,7 +188,6 @@ private extension ContentView {
         let tracks = try? WWFileService.allFileItems(at: .documentsDirectory, skipsHiddenFiles: true).compactMap(\.url)
         
         viewModel.prepare(tracks: tracks ?? [])
-        currentVolume = 0.1
         resetTitle()
     }
     
@@ -236,36 +204,13 @@ private extension ContentView {
         }
         
         if isShuffle { viewModel.tracks.shuffle(); return }
-        
-        viewModel.tracks.sort {
-            $0.url.lastPathComponent.localizedStandardCompare($1.url.lastPathComponent) == .orderedAscending
-        }
+        viewModel.tracks.sort { $0.url.lastPathComponent.localizedStandardCompare($1.url.lastPathComponent) == .orderedAscending }
     }
     
     /// 根據目前音軌索引重新設定標題
     func resetTitle() {
         let hint = viewModel.trackHint(with: viewModel.currentTrackIndex)
         currentTitle = hint ?? ""
-    }
-    
-    /// 根據功能鍵狀態設定外觀
-    /// - Parameter state: 功能鍵狀態
-    func functionButtonSetting(state: FunctionState) {
-        
-        switch state {
-        case .none:
-            loopButtonSetting = .init(iconName: "repeat", title: "循環播放已關閉", color: Color(.systemGray3))
-            autoNextTrackButtonSetting = .init(iconName: "play.square.stack", title: "連續播放已關閉", color: Color(.systemGray3))
-        case .loop:
-            loopButtonSetting = .init(iconName: "repeat.1", title: "循環播放已開啟", color: .red)
-            autoNextTrackButtonSetting = .init(iconName: "play.square.stack", title: "連續播放已關閉", color: Color(.systemGray3))
-        case .autoNextTrack:
-            loopButtonSetting = .init(iconName: "repeat", title: "循環播放已關閉", color: Color(.systemGray3))
-            autoNextTrackButtonSetting = .init(iconName: "play.square.stack.fill", title: "連續播放已開啟", color: .red)
-        case .loopAndAutoNextTrack:
-            loopButtonSetting = .init(iconName: "repeat.1", title: "循環播放已開啟", color: .red)
-            autoNextTrackButtonSetting = .init(iconName: "play.square.stack.fill", title: "連續播放已開啟", color: .red)
-        }
     }
     
     /// 建立單一音軌列
