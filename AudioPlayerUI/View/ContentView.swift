@@ -16,12 +16,14 @@ import WWFileService
 /// 主畫面
 struct ContentView: View {
     
+    @Environment(\.scenePhase) private var scenePhase                                                       // 偵測 App 目前的運作狀態（生命週期）
+    
     @State private var currentVolume: Float = 0.1                                                           // 目前播放器音量，範圍為 0.0 到 1.0 (此值變更時，會同步更新播放器的輸出音量)
     @State private var isShuffle: Bool = false                                                              // 是否啟用隨機播放 (開啟時會直接打亂目前清單順序；關閉時則恢復檔名排序)
     @State private var viewModel = PlayerViewModel()                                                        // 播放器畫面狀態與播放控制邏輯
     @State private var systemVolume: Float = AVAudioSession.sharedInstance().outputVolume                   // 目前系統輸出音量 (範圍為 0.0 到 1.0)
     @State private var currentTitle: String = ""                                                            // 目前顯示的音軌標題
-
+    
     private let systemVolumeController = SystemVolumeController()                                           // 用來控制系統音量的控制器
     
     var body: some View {
@@ -71,6 +73,8 @@ struct ContentView: View {
                 currentTitle = hint ?? ""
             }.onChange(of: isShuffle) { _, newValue in
                 sortTracks(isShuffle: newValue)
+            }.onChange(of: scenePhase) { _, newPhase in
+                updateSystemVolume(at: scenePhase)
             }
         }
     }
@@ -217,6 +221,13 @@ private extension ContentView {
     func resetTitle() {
         let hint = viewModel.trackHint(with: viewModel.currentTrackIndex)
         currentTitle = hint ?? ""
+    }
+    
+    /// 根據 App 當前的場景狀態（ScenePhase）同步更新系統音量
+    /// - Parameter phase: App 目前的場景狀態（例如：.active, .inactive, .background）
+    func updateSystemVolume(at phase: ScenePhase) {
+        guard phase == .active else { return }
+        systemVolume = AVAudioSession.sharedInstance().outputVolume
     }
     
     /// 建立單一音軌列
