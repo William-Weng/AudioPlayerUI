@@ -21,8 +21,8 @@ struct ContentView: View {
     @State private var currentVolume: Float = 0.1                                                           // 目前播放器音量，範圍為 0.0 到 1.0 (此值變更時，會同步更新播放器的輸出音量)
     @State private var isShuffle: Bool = false                                                              // 是否啟用隨機播放 (開啟時會直接打亂目前清單順序；關閉時則恢復檔名排序)
     @State private var viewModel = PlayerViewModel()                                                        // 播放器畫面狀態與播放控制邏輯
-    @State private var systemVolume: Float = AVAudioSession.sharedInstance().outputVolume                   // 目前系統輸出音量 (範圍為 0.0 到 1.0)
     @State private var currentTitle: String = ""                                                            // 目前顯示的音軌標題
+    @State private var volumeObserver = VolumeObserver()                                                    //
     
     private let systemVolumeController = SystemVolumeController()                                           // 用來控制系統音量的控制器
     
@@ -74,7 +74,7 @@ struct ContentView: View {
             }.onChange(of: isShuffle) { _, newValue in
                 sortTracks(isShuffle: newValue)
             }.onChange(of: scenePhase) { _, newPhase in
-                updateSystemVolume(at: scenePhase)
+                volumeObserver.updateSystemVolume(at: newPhase)
             }
         }
     }
@@ -107,8 +107,8 @@ private extension ContentView {
             Image(systemName: "music.note")
                 .foregroundStyle(.secondary)
             
-            Slider(value: $systemVolume, in: 0...1)
-                .onChange(of: systemVolume) { _, newValue in
+            Slider(value: $volumeObserver.systemVolume, in: 0...1)
+                .onChange(of: volumeObserver.systemVolume) { _, newValue in
                     systemVolumeController.setVolume(newValue)
                 }
             
@@ -222,14 +222,7 @@ private extension ContentView {
         let hint = viewModel.trackHint(with: viewModel.currentTrackIndex)
         currentTitle = hint ?? ""
     }
-    
-    /// 根據 App 當前的場景狀態（ScenePhase）同步更新系統音量
-    /// - Parameter phase: App 目前的場景狀態（例如：.active, .inactive, .background）
-    func updateSystemVolume(at phase: ScenePhase) {
-        guard phase == .active else { return }
-        systemVolume = AVAudioSession.sharedInstance().outputVolume
-    }
-    
+        
     /// 建立單一音軌列
     /// - Parameter index: 音軌在清單中的索引
     /// - Returns: 可點擊的音軌列，點擊後會更新目前選取曲目
