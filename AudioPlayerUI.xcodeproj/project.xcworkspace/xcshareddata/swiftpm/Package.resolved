@@ -1,5 +1,5 @@
 {
-  "originHash" : "97c2dc2d1c48167782543dac423b33ee056555ff29ce5867e6698e6e252301a3",
+  "originHash" : "3c88011322613b8e7219b8399f7be059ddbc72a326b7b34db8b3193c756528f2",
   "pins" : [
     {
       "identity" : "wwfileservice",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "11944e25e883b639c6a123118adca7947b63c2a3",
         "version" : "1.6.0"
+      }
+    },
+    {
+      "identity" : "wwsystemvolumeview",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/William-Weng/WWSystemVolumeView",
+      "state" : {
+        "revision" : "f3099233135f21ec5b92eefe35a2f3ccf1dc7f83",
+        "version" : "1.1.0"
       }
     }
   ],

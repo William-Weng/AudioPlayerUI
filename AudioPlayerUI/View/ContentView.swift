@@ -12,6 +12,7 @@ import SwiftUI
 import MediaPlayer
 import WWNormalizeAudioPlayer
 import WWFileService
+import WWSystemVolumeView
 
 /// 主畫面
 struct ContentView: View {
@@ -22,9 +23,7 @@ struct ContentView: View {
     @State private var isShuffle: Bool = false                                                              // 是否啟用隨機播放 (開啟時會直接打亂目前清單順序；關閉時則恢復檔名排序)
     @State private var viewModel = PlayerViewModel()                                                        // 播放器畫面狀態與播放控制邏輯
     @State private var currentTitle: String = ""                                                            // 目前顯示的音軌標題
-    @State private var volumeObserver = VolumeObserver()                                                    //
-    
-    private let systemVolumeController = SystemVolumeController()                                           // 用來控制系統音量的控制器
+    @State private var volume = WWSystemVolumeModel()
     
     var body: some View {
         
@@ -58,6 +57,7 @@ struct ContentView: View {
                 }
                 .padding()
                 .background(Color.init(hex: "#F3F4F6"))
+                .background(volume.view)
             })
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -73,8 +73,6 @@ struct ContentView: View {
                 currentTitle = hint ?? ""
             }.onChange(of: isShuffle) { _, newValue in
                 sortTracks(isShuffle: newValue)
-            }.onChange(of: scenePhase) { _, newPhase in
-                volumeObserver.updateSystemVolume(at: newPhase)
             }
         }
     }
@@ -106,12 +104,7 @@ private extension ContentView {
         HStack(spacing: 12) {
             Image(systemName: "music.note")
                 .foregroundStyle(.secondary)
-            
-            Slider(value: $volumeObserver.systemVolume, in: 0...1)
-                .onChange(of: volumeObserver.systemVolume) { _, newValue in
-                    systemVolumeController.setVolume(newValue)
-                }
-            
+            Slider(value: volume.binding, in: 0...1)
             Image(systemName: "speaker.wave.3.fill")
                 .foregroundStyle(.secondary)
         }

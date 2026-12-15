@@ -19,3 +19,4 @@
 | --- | --- |
 | [WWFileService](https://swiftpackageindex.com/William-Weng) | 輕量、純 `Foundation` 的檔案工具集合，專門整理「資料夾、檔案、遞迴掃描、檔案資訊」這幾種常見需求 |
 | [WWNormalizeAudioPlayer](https://swiftpackageindex.com/William-Weng) | 一個支援 **音量正規化** 與 **順序播放** 的音訊播放器，可讓多個音檔在播放時維持較一致的音量表現 |
+| [WWSystemVolumeView](https://swiftpackageindex.com/William-Weng) | 只需幾行程式碼,就能讀取、監聽與設定 iOS 系統音量,同時阻擋系統音量 HUD |

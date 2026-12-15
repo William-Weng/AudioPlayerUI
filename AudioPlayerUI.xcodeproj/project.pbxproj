@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		815CC4C530130F3C00916DE3 /* WWNormalizeAudioPlayer in Frameworks */ = {isa = PBXBuildFile; productRef = 815CC4C430130F3C00916DE3 /* WWNormalizeAudioPlayer */; };
+		8164739330D10BCE00EA6420 /* WWSystemVolumeView in Frameworks */ = {isa = PBXBuildFile; productRef = 8164739230D10BCE00EA6420 /* WWSystemVolumeView */; };
+		816473C430D1125800EA6420 /* WWSystemVolumeView in Frameworks */ = {isa = PBXBuildFile; productRef = 816473C330D1125800EA6420 /* WWSystemVolumeView */; };
 		81FCE0A33016EF890049FFA2 /* WWNormalizeAudioPlayer in Frameworks */ = {isa = PBXBuildFile; productRef = 81FCE0A23016EF890049FFA2 /* WWNormalizeAudioPlayer */; };
 		81FCE0A63016F91C0049FFA2 /* WWFileService in Frameworks */ = {isa = PBXBuildFile; productRef = 81FCE0A53016F91C0049FFA2 /* WWFileService */; };
 /* End PBXBuildFile section */
@@ -42,6 +44,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8164739330D10BCE00EA6420 /* WWSystemVolumeView in Frameworks */,
+				816473C430D1125800EA6420 /* WWSystemVolumeView in Frameworks */,
 				81FCE0A63016F91C0049FFA2 /* WWFileService in Frameworks */,
 				81FCE0A33016EF890049FFA2 /* WWNormalizeAudioPlayer in Frameworks */,
 				815CC4C530130F3C00916DE3 /* WWNormalizeAudioPlayer in Frameworks */,
@@ -90,6 +94,8 @@
 				815CC4C430130F3C00916DE3 /* WWNormalizeAudioPlayer */,
 				81FCE0A23016EF890049FFA2 /* WWNormalizeAudioPlayer */,
 				81FCE0A53016F91C0049FFA2 /* WWFileService */,
+				8164739230D10BCE00EA6420 /* WWSystemVolumeView */,
+				816473C330D1125800EA6420 /* WWSystemVolumeView */,
 			);
 			productName = AudioPlayer;
 			productReference = 818D2F6D2FEE5DB300B38396 /* AudioPlayerUI.app */;
@@ -122,6 +128,7 @@
 			packageReferences = (
 				81FCE0A13016EF890049FFA2 /* XCRemoteSwiftPackageReference "WWNormalizeAudioPlayer" */,
 				81FCE0A43016F91C0049FFA2 /* XCRemoteSwiftPackageReference "WWFileService" */,
+				816473C230D1125800EA6420 /* XCRemoteSwiftPackageReference "WWSystemVolumeView" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 818D2F6E2FEE5DB300B38396 /* Products */;
@@ -300,7 +307,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.9.2;
+				MARKETING_VERSION = 0.9.3;
 				PRODUCT_BUNDLE_IDENTIFIER = idv.william.AudioPlayerUI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -340,7 +347,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.9.2;
+				MARKETING_VERSION = 0.9.3;
 				PRODUCT_BUNDLE_IDENTIFIER = idv.william.AudioPlayerUI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -381,6 +388,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		816473C230D1125800EA6420 /* XCRemoteSwiftPackageReference "WWSystemVolumeView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/William-Weng/WWSystemVolumeView";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 1.1.0;
+			};
+		};
 		81FCE0A13016EF890049FFA2 /* XCRemoteSwiftPackageReference "WWNormalizeAudioPlayer" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/William-Weng/WWNormalizeAudioPlayer";
@@ -403,6 +418,15 @@
 		815CC4C430130F3C00916DE3 /* WWNormalizeAudioPlayer */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = WWNormalizeAudioPlayer;
+		};
+		8164739230D10BCE00EA6420 /* WWSystemVolumeView */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WWSystemVolumeView;
+		};
+		816473C330D1125800EA6420 /* WWSystemVolumeView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 816473C230D1125800EA6420 /* XCRemoteSwiftPackageReference "WWSystemVolumeView" */;
+			productName = WWSystemVolumeView;
 		};
 		81FCE0A23016EF890049FFA2 /* WWNormalizeAudioPlayer */ = {
 			isa = XCSwiftPackageProductDependency;
