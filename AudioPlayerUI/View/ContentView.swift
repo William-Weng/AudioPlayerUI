@@ -17,13 +17,11 @@ import WWSystemVolumeView
 /// 主畫面
 struct ContentView: View {
     
-    @Environment(\.scenePhase) private var scenePhase                                                       // 偵測 App 目前的運作狀態（生命週期）
-    
-    @State private var currentVolume: Float = 1.0                                                           // 目前播放器音量，範圍為 0.0 到 1.0 (此值變更時，會同步更新播放器的輸出音量)
-    @State private var isShuffle: Bool = false                                                              // 是否啟用隨機播放 (開啟時會直接打亂目前清單順序；關閉時則恢復檔名排序)
-    @State private var viewModel = PlayerViewModel()                                                        // 播放器畫面狀態與播放控制邏輯
-    @State private var currentTitle: String = ""                                                            // 目前顯示的音軌標題
-    @State private var volume = WWSystemVolumeModel()
+    @State private var currentVolume: Float = 1.0       // 目前播放器音量，範圍為 0.0 到 1.0 (此值變更時，會同步更新播放器的輸出音量)
+    @State private var isShuffle: Bool = false          // 是否啟用隨機播放 (開啟時會直接打亂目前清單順序；關閉時則恢復檔名排序)
+    @State private var viewModel = PlayerViewModel()    // 播放器畫面狀態與播放控制邏輯
+    @State private var currentTitle: String = ""        // 目前顯示的音軌標題
+    @State private var volume = WWSystemVolumeModel()   // 系統音量設定
     
     var body: some View {
         
