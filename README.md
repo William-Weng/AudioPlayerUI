@@ -12,3 +12,10 @@
 ## [運行畫面](https://peterpanswift.github.io/iphone-bezels/)
 
 <img height="720" alt="Example" src="https://github.com/user-attachments/assets/07a4d0a7-5ae3-4aa4-a253-ae7920b9815d" />
+
+## 使用套件
+
+| 名稱 | 功能 |
+| --- | --- |
+| [WWFileService](https://swiftpackageindex.com/William-Weng) | 輕量、純 `Foundation` 的檔案工具集合，專門整理「資料夾、檔案、遞迴掃描、檔案資訊」這幾種常見需求 |
+| [WWNormalizeAudioPlayer](https://swiftpackageindex.com/William-Weng) | 一個支援 **音量正規化** 與 **順序播放** 的音訊播放器，可讓多個音檔在播放時維持較一致的音量表現 |
